@@ -1,0 +1,16 @@
+.env
+
+*.out
+*.a
+*.so
+*.o
+
+.vscode/
+
+bin/
+/docs/api/
+*.exe
+
+*.aws
+*.codex
+*.agents

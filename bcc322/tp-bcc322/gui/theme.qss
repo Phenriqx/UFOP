@@ -1,0 +1,132 @@
+/* Tokens semanticos definidos em theme.hpp; medidas em pixels logicos do Qt. */
+QWidget { color: @foreground@; font-size: 14px; }
+QWidget#centralWidget, QDialog#QuoteDialog, QDialog#quoteSendDialog, QDialog#coveringCalculator,
+QDialog#quoteAvailabilityDialog, QDialog#movementHistoryDialog {
+    background: @background@;
+}
+QScrollArea#formScrollArea { background: @card@; border: none; }
+QScrollArea#formScrollArea QScrollBar:vertical {
+    width: 6px; background: transparent; border: none; margin: 0;
+}
+QScrollArea#formScrollArea QScrollBar::handle:vertical {
+    background: @border@; border: none; border-radius: 3px; min-height: 24px;
+}
+QScrollArea#formScrollArea QScrollBar::add-line:vertical,
+QScrollArea#formScrollArea QScrollBar::sub-line:vertical { height: 0; border: none; background: transparent; }
+QScrollArea#formScrollArea QScrollBar::up-arrow:vertical,
+QScrollArea#formScrollArea QScrollBar::down-arrow:vertical { image: none; }
+QScrollArea#formScrollArea QScrollBar::add-page:vertical,
+QScrollArea#formScrollArea QScrollBar::sub-page:vertical { background: transparent; }
+QFrame#formCard, QFrame#tableCard {
+    background: @card@; border: 1px solid @border@; border-radius: 10px;
+}
+QLabel { background: transparent; }
+QLabel#brandLabel { color: @primary@; font-size: 16px; font-weight: 700; }
+QLabel#pageTitle { font-size: 28px; font-weight: 700; }
+QLabel#formTitle, QLabel#tableTitle { font-size: 18px; font-weight: 600; }
+QLabel#quoteAvailabilitySummary { font-weight: 600; }
+QLabel#subtitleLabel, QLabel#roleLabel, QLabel#tableHint, QLabel#resultCount, QLabel#footerLabel,
+QLabel#kpiScopeLabel {
+    color: @mutedForeground@; font-size: 13px;
+}
+QFrame#kpiDisplayedCard, QFrame#kpiWithStockCard, QFrame#kpiZeroBalanceCard {
+    background: @muted@; border: 1px solid @border@; border-radius: 7px;
+}
+QLabel#kpiDisplayedValue, QLabel#kpiWithStockValue, QLabel#kpiZeroBalanceValue {
+    font-size: 21px; font-weight: 700;
+}
+QLabel#kpiDisplayedTitle, QLabel#kpiWithStockTitle, QLabel#kpiZeroBalanceTitle {
+    color: @mutedForeground@; font-size: 12px;
+}
+QLabel#kpiAvailabilityTitle { color: @mutedForeground@; font-size: 12px; }
+QLabel#kpiAvailabilityValue { color: @success@; font-size: 13px; font-weight: 600; }
+QProgressBar#kpiAvailabilityBar { background: @muted@; border: none; border-radius: 4px; max-height: 8px; min-width: 55px; }
+QProgressBar#kpiAvailabilityBar::chunk { background: @success@; border-radius: 4px; }
+QToolButton#movementToggle { color: @primary@; background: transparent; border: none; text-align: left; font-weight: 600; padding: 5px; }
+QToolButton#movementToggle:hover { background: @muted@; border-radius: 5px; }
+QToolButton#movementToggle:focus { border: 1px solid @ring@; border-radius: 5px; }
+QFrame#movementPanel { background: @muted@; border: 1px solid @border@; border-radius: 7px; }
+QLabel#movementReceiptsTitle, QLabel#movementWithdrawalsTitle, QLabel#movementAdjustmentsTitle, QLabel#movementTotalTitle {
+    color: @mutedForeground@; font-size: 12px;
+}
+QLabel#movementReceiptsValue, QLabel#movementWithdrawalsValue, QLabel#movementAdjustmentsValue, QLabel#movementTotalValue {
+    font-size: 17px; font-weight: 700;
+}
+QLineEdit {
+    background: @card@; border: 1px solid @border@; border-radius: 6px;
+    padding: 7px 10px; min-height: 20px;
+}
+QLineEdit:focus, QPushButton:focus, QTableWidget:focus {
+    border: 2px solid @ring@;
+}
+QComboBox {
+    combobox-popup: 0;
+    background: @card@; color: @foreground@;
+    border: 1px solid @border@; border-radius: 6px;
+    padding: 7px 32px 7px 10px; min-height: 20px;
+}
+QComboBox:hover { border-color: @primary@; }
+QComboBox:focus { border: 2px solid @ring@; padding: 6px 31px 6px 9px; }
+QComboBox::drop-down {
+    subcontrol-origin: padding; subcontrol-position: top right;
+    width: 28px; border: none;
+}
+QComboBox::down-arrow {
+    image: url(:/assets/chevron-down.png);
+    width: 12px; height: 12px;
+}
+QComboBox QAbstractItemView {
+    background: @card@; color: @foreground@;
+    border: 1px solid @border@; border-radius: 3px;
+    padding: 2px; outline: 0;
+    selection-background-color: @successSurface@;
+    selection-color: @foreground@;
+}
+QComboBox QListView::item { min-height: 22px; padding: 4px 10px; }
+QPushButton {
+    background: @card@; border: 1px solid @border@; border-radius: 6px;
+    padding: 8px 14px; min-height: 20px; font-weight: 600;
+}
+QPushButton:hover { background: @muted@; }
+QPushButton#executeButton { background: @primary@; color: @primaryForeground@; border: 1px solid @primary@; }
+QPushButton#executeButton:hover { background: @primaryHover@; }
+QPushButton#executeButton:focus { border: 2px solid @ring@; }
+QPushButton#issueQuotePdf, QPushButton#confirmQuoteSend, QPushButton#addCalculatedCovering,
+QPushButton#movementHistorySearch {
+    background: @primary@; color: @primaryForeground@; border: 1px solid @primary@;
+}
+QPushButton#issueQuotePdf:hover, QPushButton#confirmQuoteSend:hover,
+QPushButton#addCalculatedCovering:hover, QPushButton#movementHistorySearch:hover { background: @primaryHover@; }
+QPushButton#issueQuotePdf:focus, QPushButton#confirmQuoteSend:focus,
+QPushButton#addCalculatedCovering:focus, QPushButton#movementHistorySearch:focus { border: 2px solid @ring@; }
+QPushButton#issueQuotePdf:disabled, QPushButton#addCalculatedCovering:disabled {
+    background: @muted@; color: @mutedForeground@; border: 1px solid @border@;
+}
+QPushButton:disabled, QPushButton#executeButton:disabled { background: @muted@; color: @mutedForeground@; border: 1px solid @border@; }
+QTableWidget {
+    background: @card@; alternate-background-color: @muted@; border: 1px solid @border@;
+    border-radius: 6px; gridline-color: @border@;
+    selection-background-color: @primary@; selection-color: @primaryForeground@;
+}
+QTableWidget::item { padding: 5px; }
+QHeaderView::section { background: @muted@; color: @mutedForeground@; border: none; border-bottom: 1px solid @border@; padding: 9px 6px; font-weight: 600; }
+QLabel#feedbackLabel, QLabel#quoteFeedback { padding: 10px; border-radius: 6px; border: 1px solid @border@; background: @muted@; color: @foreground@; }
+QLabel#feedbackLabel[state="success"], QLabel#quoteFeedback[state="success"] { background: @successSurface@; color: @success@; }
+QLabel#feedbackLabel[state="error"], QLabel#quoteFeedback[state="error"] { background: @errorSurface@; color: @destructive@; }
+QLabel#catalogHeading, QLabel#quoteTotal, QLabel#coveringResult { font-weight: 600; }
+QDialog#QuoteDialog QAbstractSpinBox, QDialog#quoteSendDialog QDateTimeEdit {
+    background: @card@; border: 1px solid @border@; border-radius: 6px;
+    padding: 6px 8px; min-height: 20px;
+}
+QDialog#QuoteDialog QAbstractSpinBox:focus, QDialog#quoteSendDialog QDateTimeEdit:focus {
+    border: 2px solid @ring@;
+}
+QDialog#QuoteDialog QAbstractSpinBox:disabled {
+    background: @muted@; color: @mutedForeground@;
+}
+QDialog#QuoteDialog QDateTimeEdit::drop-down, QDialog#quoteSendDialog QDateTimeEdit::drop-down {
+    subcontrol-origin: padding; subcontrol-position: top right; width: 24px; border: none;
+}
+QDialog#QuoteDialog QDateTimeEdit::down-arrow, QDialog#quoteSendDialog QDateTimeEdit::down-arrow {
+    image: url(:/assets/chevron-down.png); width: 12px; height: 12px;
+}

@@ -1,0 +1,440 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+    <class>QuoteDialog</class>
+    <widget class="QDialog" name="QuoteDialog">
+        <property name="windowTitle">
+            <string>GestãoInteligente | Orçamentos</string>
+        </property>
+        <property name="geometry">
+            <rect>
+                <x>0</x>
+                <y>0</y>
+                <width>880</width>
+                <height>650</height>
+            </rect>
+        </property>
+        <layout class="QVBoxLayout" name="quoteLayout" stretch="0,0,0,0,0,0,0,1,0,0,0,0">
+            <property name="spacing">
+                <number>10</number>
+            </property>
+            <property name="bottomMargin">
+                <number>18</number>
+            </property>
+            <property name="rightMargin">
+                <number>18</number>
+            </property>
+            <property name="topMargin">
+                <number>18</number>
+            </property>
+            <property name="leftMargin">
+                <number>18</number>
+            </property>
+            <item>
+                <layout class="QHBoxLayout" name="draftControls" stretch="0,0,1,0,0">
+                    <item>
+                        <widget class="QPushButton" name="newQuoteDraft">
+                            <property name="text">
+                                <string>Novo orçamento</string>
+                            </property>
+                            <property name="autoDefault">
+                                <bool>false</bool>
+                            </property>
+                        </widget>
+                    </item>
+                    <item>
+                        <widget class="QLabel" name="savedQuoteLabel">
+                            <property name="text">
+                                <string>Orçamentos salvos</string>
+                            </property>
+                            <property name="buddy">
+                                <cstring>savedQuotes</cstring>
+                            </property>
+                        </widget>
+                    </item>
+                    <item>
+                        <widget class="QComboBox" name="savedQuotes" />
+                    </item>
+                    <item>
+                        <widget class="QPushButton" name="openSavedQuote">
+                            <property name="text">
+                                <string>Abrir</string>
+                            </property>
+                            <property name="autoDefault">
+                                <bool>false</bool>
+                            </property>
+                        </widget>
+                    </item>
+                    <item>
+                        <widget class="QPushButton" name="openQuoteTracking">
+                            <property name="text">
+                                <string>Envios e indicador</string>
+                            </property>
+                            <property name="autoDefault">
+                                <bool>false</bool>
+                            </property>
+                        </widget>
+                    </item>
+                </layout>
+            </item>
+            <item>
+                <layout class="QHBoxLayout" name="requestControls" stretch="0,0,0,1">
+                    <item>
+                        <widget class="QLabel" name="requestLabel">
+                            <property name="text">
+                                <string>Pedido de cotação</string>
+                            </property>
+                            <property name="buddy">
+                                <cstring>quoteRequestedAt</cstring>
+                            </property>
+                        </widget>
+                    </item>
+                    <item>
+                        <widget class="QDateTimeEdit" name="quoteRequestedAt">
+                            <property name="displayFormat">
+                                <string>dd/MM/yyyy HH:mm</string>
+                            </property>
+                            <property name="calendarPopup">
+                                <bool>true</bool>
+                            </property>
+                        </widget>
+                    </item>
+                    <item>
+                        <widget class="QLabel" name="customerLabel">
+                            <property name="text">
+                                <string>Cliente</string>
+                            </property>
+                            <property name="buddy">
+                                <cstring>quoteCustomerBox</cstring>
+                            </property>
+                        </widget>
+                    </item>
+                    <item>
+                        <widget class="QComboBox" name="quoteCustomerBox" />
+                    </item>
+                </layout>
+            </item>
+            <item>
+                <layout class="QHBoxLayout" name="customerControls" stretch="1,0">
+                    <item>
+                        <widget class="QLineEdit" name="quoteCustomerName">
+                            <property name="placeholderText">
+                                <string>Nome ou razão social</string>
+                            </property>
+                            <property name="accessibleName">
+                                <string>Nome ou razão social</string>
+                            </property>
+                        </widget>
+                    </item>
+                    <item>
+                        <widget class="QPushButton" name="registerQuoteCustomer">
+                            <property name="text">
+                                <string>Cadastrar cliente</string>
+                            </property>
+                            <property name="autoDefault">
+                                <bool>false</bool>
+                            </property>
+                        </widget>
+                    </item>
+                </layout>
+            </item>
+            <item>
+                <widget class="QLabel" name="catalogHeading">
+                    <property name="text">
+                        <string>Catálogo</string>
+                    </property>
+                </widget>
+            </item>
+            <item>
+                <layout class="QHBoxLayout" name="searchControls" stretch="1,0,1">
+                    <item>
+                        <widget class="QLineEdit" name="quoteSearch">
+                            <property name="placeholderText">
+                                <string>Código ou nome do produto</string>
+                            </property>
+                            <property name="accessibleName">
+                                <string>Código ou nome do produto</string>
+                            </property>
+                        </widget>
+                    </item>
+                    <item>
+                        <widget class="QPushButton" name="quoteSearchButton">
+                            <property name="text">
+                                <string>Buscar</string>
+                            </property>
+                            <property name="autoDefault">
+                                <bool>false</bool>
+                            </property>
+                        </widget>
+                    </item>
+                    <item>
+                        <widget class="QComboBox" name="quoteProducts">
+                            <property name="accessibleName">
+                                <string>Resultados do catálogo</string>
+                            </property>
+                        </widget>
+                    </item>
+                </layout>
+            </item>
+            <item>
+                <layout class="QHBoxLayout" name="pricingControls" stretch="0,0,0,1">
+                    <item>
+                        <widget class="QLabel" name="salePriceLabel">
+                            <property name="text">
+                                <string>Preço de venda em R$ (gestor simulado)</string>
+                            </property>
+                            <property name="buddy">
+                                <cstring>quoteSalePrice</cstring>
+                            </property>
+                        </widget>
+                    </item>
+                    <item>
+                        <widget class="QLineEdit" name="quoteSalePrice">
+                            <property name="sizePolicy">
+                                <sizepolicy hsizetype="Maximum" vsizetype="Fixed">
+                                    <horstretch>0</horstretch>
+                                    <verstretch>0</verstretch>
+                                </sizepolicy>
+                            </property>
+                            <property name="placeholderText">
+                                <string>Ex.: 25,00</string>
+                            </property>
+                        </widget>
+                    </item>
+                    <item>
+                        <widget class="QPushButton" name="setQuoteSalePrice">
+                            <property name="text">
+                                <string>Definir preço</string>
+                            </property>
+                            <property name="autoDefault">
+                                <bool>false</bool>
+                            </property>
+                        </widget>
+                    </item>
+                    <item>
+                        <spacer name="pricingControlsSpacer">
+                            <property name="orientation">
+                                <enum>Qt::Horizontal</enum>
+                            </property>
+                        </spacer>
+                    </item>
+                </layout>
+            </item>
+            <item>
+                <layout class="QHBoxLayout" name="addControls" stretch="0,0,0,0,1">
+                    <item>
+                        <widget class="QLabel" name="quantityLabel">
+                            <property name="text">
+                                <string>Quantidade</string>
+                            </property>
+                            <property name="buddy">
+                                <cstring>quoteQuantity</cstring>
+                            </property>
+                        </widget>
+                    </item>
+                    <item>
+                        <widget class="QDoubleSpinBox" name="quoteQuantity">
+                            </widget>
+                    </item>
+                    <item>
+                        <widget class="QPushButton" name="addQuoteItem">
+                            <property name="text">
+                                <string>Adicionar item</string>
+                            </property>
+                            <property name="autoDefault">
+                                <bool>false</bool>
+                            </property>
+                        </widget>
+                    </item>
+                    <item>
+                        <widget class="QPushButton" name="calculateCovering">
+                            <property name="text">
+                                <string>Calcular caixas</string>
+                            </property>
+                            <property name="toolTip">
+                                <string>Para revestimentos vendidos por caixa e cadastrados como unidade.</string>
+                            </property>
+                            <property name="autoDefault">
+                                <bool>false</bool>
+                            </property>
+                        </widget>
+                    </item>
+                    <item>
+                        <spacer name="addControlsSpacer">
+                            <property name="orientation">
+                                <enum>Qt::Horizontal</enum>
+                            </property>
+                        </spacer>
+                    </item>
+                </layout>
+            </item>
+            <item>
+                <widget class="QTableWidget" name="quoteItems">
+                    <property name="selectionBehavior">
+                        <enum>QAbstractItemView::SelectRows</enum>
+                    </property>
+                    <property name="selectionMode">
+                        <enum>QAbstractItemView::SingleSelection</enum>
+                    </property>
+                    <property name="editTriggers">
+                        <set>QAbstractItemView::NoEditTriggers</set>
+                    </property>
+                    <property name="accessibleName">
+                        <string>Itens do orçamento</string>
+                    </property>
+                    <column>
+                        <property name="text">
+                            <string>Produto</string>
+                        </property>
+                    </column>
+                    <column>
+                        <property name="text">
+                            <string>Quantidade</string>
+                        </property>
+                    </column>
+                    <column>
+                        <property name="text">
+                            <string>Unidade</string>
+                        </property>
+                    </column>
+                    <column>
+                        <property name="text">
+                            <string>Preço unitário</string>
+                        </property>
+                    </column>
+                    <column>
+                        <property name="text">
+                            <string>Subtotal</string>
+                        </property>
+                    </column>
+                </widget>
+            </item>
+            <item>
+                <layout class="QHBoxLayout" name="editControls" stretch="0,0,0,0,1">
+                    <item>
+                        <widget class="QDoubleSpinBox" name="quoteEditedQuantity">
+                            <property name="accessibleName">
+                                <string>Nova quantidade do item selecionado</string>
+                            </property>
+                        </widget>
+                    </item>
+                    <item>
+                        <widget class="QPushButton" name="changeQuoteQuantity">
+                            <property name="text">
+                                <string>Aplicar quantidade ao item</string>
+                            </property>
+                            <property name="autoDefault">
+                                <bool>false</bool>
+                            </property>
+                        </widget>
+                    </item>
+                    <item>
+                        <widget class="QPushButton" name="removeQuoteItem">
+                            <property name="text">
+                                <string>Remover item</string>
+                            </property>
+                            <property name="autoDefault">
+                                <bool>false</bool>
+                            </property>
+                        </widget>
+                    </item>
+                    <item>
+                        <widget class="QPushButton" name="simulateQuoteStock">
+                            <property name="text">
+                                <string>Simular estoque</string>
+                            </property>
+                            <property name="autoDefault">
+                                <bool>false</bool>
+                            </property>
+                        </widget>
+                    </item>
+                    <item>
+                        <widget class="QLabel" name="quoteTotal">
+                            <property name="text">
+                                <string>Total · R$ 0,00</string>
+                            </property>
+                            <property name="alignment">
+                                <set>Qt::AlignRight|Qt::AlignVCenter</set>
+                            </property>
+                        </widget>
+                    </item>
+                </layout>
+            </item>
+            <item>
+                <widget class="QLabel" name="quoteFeedback">
+                    <property name="wordWrap">
+                        <bool>true</bool>
+                    </property>
+                    <property name="textFormat">
+                        <enum>Qt::PlainText</enum>
+                    </property>
+                    <property name="text">
+                        <string>Monte o rascunho com um cliente e itens do catálogo.</string>
+                    </property>
+                </widget>
+            </item>
+            <item>
+                <widget class="QLabel" name="quoteStatus">
+                    <property name="textFormat">
+                        <enum>Qt::PlainText</enum>
+                    </property>
+                    <property name="wordWrap">
+                        <bool>true</bool>
+                    </property>
+                </widget>
+            </item>
+            <item>
+                <layout class="QHBoxLayout" name="saveControls" stretch="0,0,0,1,0">
+                    <item>
+                        <widget class="QPushButton" name="saveQuoteDraft">
+                            <property name="text">
+                                <string>Salvar rascunho</string>
+                            </property>
+                            <property name="autoDefault">
+                                <bool>false</bool>
+                            </property>
+                        </widget>
+                    </item>
+                    <item>
+                        <widget class="QPushButton" name="issueQuotePdf">
+                            <property name="text">
+                                <string>Gerar PDF</string>
+                            </property>
+                            <property name="autoDefault">
+                                <bool>false</bool>
+                            </property>
+                        </widget>
+                    </item>
+                    <item>
+                        <widget class="QPushButton" name="recordQuoteSend">
+                            <property name="text">
+                                <string>Registrar envio</string>
+                            </property>
+                            <property name="autoDefault">
+                                <bool>false</bool>
+                            </property>
+                        </widget>
+                    </item>
+                    <item>
+                        <spacer name="saveControlsSpacer">
+                            <property name="orientation">
+                                <enum>Qt::Horizontal</enum>
+                            </property>
+                        </spacer>
+                    </item>
+                    <item>
+                        <widget class="QPushButton" name="closeQuoteDialog">
+                            <property name="text">
+                                <string>Fechar</string>
+                            </property>
+                            <property name="autoDefault">
+                                <bool>false</bool>
+                            </property>
+                        </widget>
+                    </item>
+                </layout>
+            </item>
+        </layout>
+    </widget>
+    <resources />
+    <connections />
+</ui>

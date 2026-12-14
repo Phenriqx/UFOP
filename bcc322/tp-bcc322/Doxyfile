@@ -1,0 +1,55 @@
+# Run from the project root: make docs (Doxygen 1.9.8 or later).
+PROJECT_NAME           = "GestaoInteligente"
+PROJECT_BRIEF          = "C++17 inventory management API — RF01"
+OUTPUT_DIRECTORY       = docs/api
+OUTPUT_LANGUAGE        = English
+INPUT_ENCODING         = UTF-8
+INPUT                  = include README.md ARCHITECTURE_DECISIONS.md
+FILE_PATTERNS          = *.hpp *.md
+RECURSIVE              = YES
+USE_MDFILE_AS_MAINPAGE  = README.md
+FULL_PATH_NAMES        = NO
+
+# Documents the public contract; src/ helpers and tests are not inputs.
+EXTRACT_ALL            = NO
+EXTRACT_PRIVATE        = NO
+EXTRACT_STATIC         = NO
+INHERIT_DOCS           = YES
+
+# Documentation warnings cause make docs to fail so gaps can be addressed.
+QUIET                  = YES
+WARNINGS               = YES
+WARN_IF_UNDOCUMENTED   = YES
+WARN_IF_DOC_ERROR      = YES
+WARN_NO_PARAMDOC       = YES
+WARN_AS_ERROR          = YES
+
+# GI_API controls import/export only when building or consuming the library.
+ENABLE_PREPROCESSING   = YES
+MACRO_EXPANSION        = YES
+EXPAND_ONLY_PREDEF     = YES
+PREDEFINED             = GI_API=
+
+GENERATE_HTML          = YES
+GENERATE_TREEVIEW      = YES
+GENERATE_LATEX         = NO
+
+# Graphviz (dot) is required for the diagrams included in the deliverable.
+HAVE_DOT               = YES
+CLASS_GRAPH            = YES
+COLLABORATION_GRAPH    = YES
+GRAPHICAL_HIERARCHY    = YES
+TEMPLATE_RELATIONS     = YES
+BUILTIN_STL_SUPPORT    = YES
+UML_LOOK               = YES
+DOT_UML_DETAILS        = YES
+UML_LIMIT_NUM_FIELDS   = 0
+
+# Dependencies between documented public headers and their includes.
+SEARCH_INCLUDES        = YES
+INCLUDE_PATH           = include include/estoque
+INCLUDE_GRAPH          = YES
+INCLUDED_BY_GRAPH      = YES
+DIRECTORY_GRAPH        = YES
+DOT_IMAGE_FORMAT       = svg
+INTERACTIVE_SVG        = YES

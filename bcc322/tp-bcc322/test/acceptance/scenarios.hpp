@@ -1,0 +1,6 @@
+#ifndef GI_ACCEPTANCE_SCENARIOS_HPP
+#define GI_ACCEPTANCE_SCENARIOS_HPP
+
+void runAcceptanceScenarios();
+
+#endif // GI_ACCEPTANCE_SCENARIOS_HPP

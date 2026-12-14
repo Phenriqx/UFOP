@@ -1,0 +1,7 @@
+<RCC>
+    <qresource prefix="/">
+        <file>theme.qss</file>
+        <file>assets/gestao-mark.png</file>
+        <file>assets/chevron-down.png</file>
+    </qresource>
+</RCC>

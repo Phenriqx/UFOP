@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+    <class>PhysicalCountDialog</class>
+    <widget class="QDialog" name="PhysicalCountDialog">
+        <property name="windowTitle"><string>Contagem física mensal</string></property>
+        <property name="geometry">
+            <rect><x>0</x><y>0</y><width>590</width><height>360</height></rect>
+        </property>
+        <layout class="QVBoxLayout" name="countLayout">
+            <item>
+                <layout class="QHBoxLayout" name="sessionControls">
+                    <item>
+                        <widget class="QLabel" name="countMonthLabel">
+                            <property name="text"><string>&amp;Mês</string></property>
+                            <property name="buddy"><cstring>countMonth</cstring></property>
+                        </widget>
+                    </item>
+                    <item>
+                        <widget class="QDateEdit" name="countMonth">
+                            <property name="displayFormat"><string>MM/yyyy</string></property>
+                        </widget>
+                    </item>
+                    <item>
+                        <widget class="QPushButton" name="openCountSession">
+                            <property name="text"><string>Abrir sessão</string></property>
+                            <property name="autoDefault"><bool>false</bool></property>
+                        </widget>
+                    </item>
+                    <item>
+                        <widget class="QPushButton" name="closeCountSession">
+                            <property name="text"><string>Encerrar sessão</string></property>
+                            <property name="autoDefault"><bool>false</bool></property>
+                        </widget>
+                    </item>
+                </layout>
+            </item>
+            <item>
+                <widget class="QLabel" name="countSummary">
+                    <property name="wordWrap"><bool>true</bool></property>
+                </widget>
+            </item>
+            <item>
+                <layout class="QHBoxLayout" name="productControls">
+                    <item>
+                        <widget class="QLabel" name="countCodeLabel">
+                            <property name="text"><string>Código do &amp;produto</string></property>
+                            <property name="buddy"><cstring>countProductCode</cstring></property>
+                        </widget>
+                    </item>
+                    <item><widget class="QLineEdit" name="countProductCode"/></item>
+                    <item>
+                        <widget class="QPushButton" name="lookupCountProduct">
+                            <property name="text"><string>Consultar</string></property>
+                            <property name="autoDefault"><bool>false</bool></property>
+                        </widget>
+                    </item>
+                    <item>
+                        <widget class="QPushButton" name="lookupPendingCount">
+                            <property name="text"><string>Próximo pendente</string></property>
+                            <property name="autoDefault"><bool>false</bool></property>
+                        </widget>
+                    </item>
+                </layout>
+            </item>
+            <item>
+                <widget class="QLabel" name="countProductDetails">
+                    <property name="textFormat"><enum>Qt::PlainText</enum></property>
+                    <property name="wordWrap"><bool>true</bool></property>
+                </widget>
+            </item>
+            <item>
+                <layout class="QHBoxLayout" name="quantityControls">
+                    <item>
+                        <widget class="QLabel" name="physicalQuantityLabel">
+                            <property name="text"><string>&amp;Quantidade física</string></property>
+                            <property name="buddy"><cstring>physicalQuantity</cstring></property>
+                        </widget>
+                    </item>
+                    <item><widget class="QLineEdit" name="physicalQuantity"/></item>
+                    <item>
+                        <widget class="QPushButton" name="confirmPhysicalCount">
+                            <property name="text"><string>Registrar contagem</string></property>
+                            <property name="autoDefault"><bool>false</bool></property>
+                        </widget>
+                    </item>
+                    <item>
+                        <widget class="QPushButton" name="recountProduct">
+                            <property name="text"><string>Recontar</string></property>
+                            <property name="autoDefault"><bool>false</bool></property>
+                        </widget>
+                    </item>
+                </layout>
+            </item>
+            <item>
+                <widget class="QLabel" name="countFeedback">
+                    <property name="wordWrap"><bool>true</bool></property>
+                </widget>
+            </item>
+            <item>
+                <spacer name="countSpacer">
+                    <property name="orientation"><enum>Qt::Vertical</enum></property>
+                </spacer>
+            </item>
+            <item>
+                <widget class="QDialogButtonBox" name="closeCountDialog">
+                    <property name="standardButtons"><set>QDialogButtonBox::Close</set></property>
+                </widget>
+            </item>
+        </layout>
+    </widget>
+    <tabstops>
+        <tabstop>countMonth</tabstop>
+        <tabstop>openCountSession</tabstop>
+        <tabstop>closeCountSession</tabstop>
+        <tabstop>countProductCode</tabstop>
+        <tabstop>lookupCountProduct</tabstop>
+        <tabstop>lookupPendingCount</tabstop>
+        <tabstop>physicalQuantity</tabstop>
+        <tabstop>confirmPhysicalCount</tabstop>
+        <tabstop>recountProduct</tabstop>
+        <tabstop>closeCountDialog</tabstop>
+    </tabstops>
+    <resources/>
+    <connections/>
+</ui>

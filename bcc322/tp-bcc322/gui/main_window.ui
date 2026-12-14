@@ -1,0 +1,748 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+    <class>MainWindow</class>
+    <widget class="QMainWindow" name="MainWindow">
+        <property name="windowTitle">
+            <string>GestãoInteligente | Estoque</string>
+        </property>
+        <property name="geometry">
+            <rect>
+                <x>0</x>
+                <y>0</y>
+                <width>1080</width>
+                <height>700</height>
+            </rect>
+        </property>
+        <property name="minimumSize">
+            <size>
+                <width>860</width>
+                <height>650</height>
+            </size>
+        </property>
+        <widget class="QWidget" name="centralWidget">
+            <layout class="QVBoxLayout" name="pageLayout" stretch="0,0,1,0">
+                <property name="spacing">
+                    <number>16</number>
+                </property>
+                <property name="leftMargin">
+                    <number>24</number>
+                </property>
+                <property name="topMargin">
+                    <number>24</number>
+                </property>
+                <property name="rightMargin">
+                    <number>24</number>
+                </property>
+                <property name="bottomMargin">
+                    <number>24</number>
+                </property>
+                <item>
+                    <layout class="QHBoxLayout" name="headerLayout">
+                        <property name="spacing">
+                            <number>12</number>
+                        </property>
+                        <property name="leftMargin">
+                            <number>0</number>
+                        </property>
+                        <property name="topMargin">
+                            <number>0</number>
+                        </property>
+                        <property name="rightMargin">
+                            <number>0</number>
+                        </property>
+                        <property name="bottomMargin">
+                            <number>0</number>
+                        </property>
+                        <item>
+                            <widget class="QLabel" name="brandIcon">
+                                <property name="minimumSize">
+                                    <size>
+                                        <width>36</width>
+                                        <height>36</height>
+                                    </size>
+                                </property>
+                                <property name="maximumSize">
+                                    <size>
+                                        <width>36</width>
+                                        <height>36</height>
+                                    </size>
+                                </property>
+                                <property name="accessibleName">
+                                    <string>Logotipo da GestãoInteligente</string>
+                                </property>
+                                <property name="alignment">
+                                    <set>Qt::AlignCenter</set>
+                                </property>
+                            </widget>
+                        </item>
+                        <item>
+                            <widget class="QLabel" name="brandLabel">
+                                <property name="text">
+                                    <string>GestãoInteligente</string>
+                                </property>
+                                <property name="textFormat">
+                                    <enum>Qt::PlainText</enum>
+                                </property>
+                            </widget>
+                        </item>
+                        <item>
+                            <spacer name="headerSpacer">
+                                <property name="orientation">
+                                    <enum>Qt::Horizontal</enum>
+                                </property>
+                                <property name="sizeHint">
+                                    <size>
+                                        <width>20</width>
+                                        <height>20</height>
+                                    </size>
+                                </property>
+                            </spacer>
+                        </item>
+                        <item>
+                            <widget class="QPushButton" name="openQuotesButton">
+                                <property name="text">
+                                    <string>Orçamentos</string>
+                                </property>
+                            </widget>
+                        </item>
+                        <item>
+                            <widget class="QPushButton" name="resetButton">
+                                <property name="text">
+                                    <string>Reiniciar exemplo</string>
+                                </property>
+                                <property name="toolTip">
+                                    <string>Restaura apenas o estoque local de demonstração.</string>
+                                </property>
+                            </widget>
+                        </item>
+                    </layout>
+                </item>
+                <item>
+                    <layout class="QVBoxLayout" name="introLayout">
+                        <property name="spacing">
+                            <number>4</number>
+                        </property>
+                        <property name="leftMargin">
+                            <number>0</number>
+                        </property>
+                        <property name="topMargin">
+                            <number>0</number>
+                        </property>
+                        <property name="rightMargin">
+                            <number>0</number>
+                        </property>
+                        <property name="bottomMargin">
+                            <number>0</number>
+                        </property>
+                        <item>
+                            <widget class="QLabel" name="pageTitle">
+                                <property name="text">
+                                    <string>Controle de estoque</string>
+                                </property>
+                                <property name="textFormat">
+                                    <enum>Qt::PlainText</enum>
+                                </property>
+                            </widget>
+                        </item>
+                        <item>
+                            <widget class="QLabel" name="subtitleLabel">
+                                <property name="text">
+                                    <string>Consulte produtos e registre movimentações de estoque.</string>
+                                </property>
+                                <property name="textFormat">
+                                    <enum>Qt::PlainText</enum>
+                                </property>
+                                <property name="wordWrap">
+                                    <bool>true</bool>
+                                </property>
+                            </widget>
+                        </item>
+                    </layout>
+                </item>
+                <item>
+                    <layout class="QHBoxLayout" name="contentLayout" stretch="0,1">
+                        <property name="spacing">
+                            <number>16</number>
+                        </property>
+                        <property name="leftMargin">
+                            <number>0</number>
+                        </property>
+                        <property name="topMargin">
+                            <number>0</number>
+                        </property>
+                        <property name="rightMargin">
+                            <number>0</number>
+                        </property>
+                        <property name="bottomMargin">
+                            <number>0</number>
+                        </property>
+                        <item>
+                            <widget class="QScrollArea" name="formScrollArea">
+                                <property name="frameShape">
+                                    <enum>QFrame::NoFrame</enum>
+                                </property>
+                                <property name="minimumSize">
+                                    <size>
+                                        <width>340</width>
+                                        <height>0</height>
+                                    </size>
+                                </property>
+                                <property name="maximumSize">
+                                    <size>
+                                        <width>400</width>
+                                        <height>16777215</height>
+                                    </size>
+                                </property>
+                                <property name="widgetResizable">
+                                    <bool>true</bool>
+                                </property>
+                                <widget class="QFrame" name="formCard">
+                                    <property name="frameShape">
+                                        <enum>QFrame::NoFrame</enum>
+                                    </property>
+                                    <layout class="QVBoxLayout" name="formCardLayout">
+                                        <property name="sizeConstraint">
+                                            <enum>QLayout::SetMinAndMaxSize</enum>
+                                        </property>
+                                    <property name="spacing">
+                                        <number>6</number>
+                                    </property>
+                                    <property name="leftMargin">
+                                        <number>12</number>
+                                    </property>
+                                    <property name="topMargin">
+                                        <number>12</number>
+                                    </property>
+                                    <property name="rightMargin">
+                                        <number>12</number>
+                                    </property>
+                                    <property name="bottomMargin">
+                                        <number>12</number>
+                                    </property>
+                                    <item>
+                                        <widget class="QLabel" name="formTitle">
+                                            <property name="text">
+                                                <string>Operação de estoque</string>
+                                            </property>
+                                            <property name="textFormat">
+                                                <enum>Qt::PlainText</enum>
+                                            </property>
+                                        </widget>
+                                    </item>
+                                    <item>
+                                        <widget class="QLabel" name="roleLabel">
+                                            <property name="text">
+                                                <string>Perfil simulado: Leitor</string>
+                                            </property>
+                                            <property name="textFormat">
+                                                <enum>Qt::PlainText</enum>
+                                            </property>
+                                        </widget>
+                                    </item>
+                                    <item>
+                                        <layout class="QFormLayout" name="formLayout">
+                                            <property name="spacing">
+                                                <number>5</number>
+                                            </property>
+                                            <property name="leftMargin">
+                                                <number>0</number>
+                                            </property>
+                                            <property name="topMargin">
+                                                <number>0</number>
+                                            </property>
+                                            <property name="rightMargin">
+                                                <number>0</number>
+                                            </property>
+                                            <property name="bottomMargin">
+                                                <number>0</number>
+                                            </property>
+                                            <property name="rowWrapPolicy">
+                                                <enum>QFormLayout::WrapAllRows</enum>
+                                            </property>
+                                            <property name="fieldGrowthPolicy">
+                                                <enum>QFormLayout::AllNonFixedFieldsGrow</enum>
+                                            </property>
+                                            <item row="0" column="0">
+                                                <widget class="QLabel" name="actionLabel">
+                                                    <property name="text">
+                                                        <string>Operação</string>
+                                                    </property>
+                                                    <property name="textFormat">
+                                                        <enum>Qt::PlainText</enum>
+                                                    </property>
+                                                    <property name="buddy">
+                                                        <cstring>actionBox</cstring>
+                                                    </property>
+                                                </widget>
+                                            </item>
+                                            <item row="0" column="1">
+                                                <widget class="QComboBox" name="actionBox" />
+                                            </item>
+                                            <item row="1" column="0">
+                                                <widget class="QLabel" name="codeLabel">
+                                                    <property name="text">
+                                                        <string>Código do produto</string>
+                                                    </property>
+                                                    <property name="textFormat">
+                                                        <enum>Qt::PlainText</enum>
+                                                    </property>
+                                                    <property name="buddy">
+                                                        <cstring>codeEdit</cstring>
+                                                    </property>
+                                                </widget>
+                                            </item>
+                                            <item row="1" column="1">
+                                                <widget class="QLineEdit" name="codeEdit">
+                                                    <property name="placeholderText">
+                                                        <string>Ex.: cimento-cp2</string>
+                                                    </property>
+                                                </widget>
+                                            </item>
+                                            <item row="2" column="0">
+                                                <widget class="QLabel" name="nameLabel">
+                                                    <property name="text">
+                                                        <string>Nome contém</string>
+                                                    </property>
+                                                    <property name="textFormat">
+                                                        <enum>Qt::PlainText</enum>
+                                                    </property>
+                                                    <property name="buddy">
+                                                        <cstring>nameEdit</cstring>
+                                                    </property>
+                                                </widget>
+                                            </item>
+                                            <item row="2" column="1">
+                                                <widget class="QLineEdit" name="nameEdit">
+                                                    <property name="placeholderText">
+                                                        <string>Ex.: cimento</string>
+                                                    </property>
+                                                </widget>
+                                            </item>
+                                            <item row="3" column="0">
+                                                <widget class="QLabel" name="quantityLabel">
+                                                    <property name="text">
+                                                        <string>Quantidade</string>
+                                                    </property>
+                                                    <property name="textFormat">
+                                                        <enum>Qt::PlainText</enum>
+                                                    </property>
+                                                    <property name="buddy">
+                                                        <cstring>quantityEdit</cstring>
+                                                    </property>
+                                                </widget>
+                                            </item>
+                                            <item row="3" column="1">
+                                                <widget class="QLineEdit" name="quantityEdit">
+                                                    <property name="placeholderText">
+                                                        <string>Ex.: 12 ou 1,250</string>
+                                                    </property>
+                                                </widget>
+                                            </item>
+                                            <item row="4" column="0">
+                                                <widget class="QLabel" name="referenceLabel">
+                                                    <property name="text">
+                                                        <string>Referência fiscal</string>
+                                                    </property>
+                                                    <property name="textFormat">
+                                                        <enum>Qt::PlainText</enum>
+                                                    </property>
+                                                    <property name="buddy">
+                                                        <cstring>referenceEdit</cstring>
+                                                    </property>
+                                                </widget>
+                                            </item>
+                                            <item row="4" column="1">
+                                                <widget class="QLineEdit" name="referenceEdit">
+                                                    <property name="placeholderText">
+                                                        <string>Informe a referência ou justificativa</string>
+                                                    </property>
+                                                </widget>
+                                            </item>
+                                            <item row="5" column="0">
+                                                <widget class="QLabel" name="purposeLabel">
+                                                    <property name="text">
+                                                        <string>Finalidade</string>
+                                                    </property>
+                                                    <property name="textFormat">
+                                                        <enum>Qt::PlainText</enum>
+                                                    </property>
+                                                    <property name="buddy">
+                                                        <cstring>purposeBox</cstring>
+                                                    </property>
+                                                </widget>
+                                            </item>
+                                            <item row="5" column="1">
+                                                <widget class="QComboBox" name="purposeBox" />
+                                            </item>
+                                            <item row="6" column="0">
+                                                <widget class="QLabel" name="unitLabel">
+                                                    <property name="text">
+                                                        <string>Unidade de medida</string>
+                                                    </property>
+                                                    <property name="textFormat">
+                                                        <enum>Qt::PlainText</enum>
+                                                    </property>
+                                                    <property name="buddy">
+                                                        <cstring>unitBox</cstring>
+                                                    </property>
+                                                </widget>
+                                            </item>
+                                            <item row="6" column="1">
+                                                <widget class="QComboBox" name="unitBox" />
+                                            </item>
+                                        </layout>
+                                    </item>
+                                    <item>
+                                        <widget class="QPushButton" name="executeButton">
+                                            <property name="text">
+                                                <string>Consultar estoque</string>
+                                            </property>
+                                            <property name="default">
+                                                <bool>true</bool>
+                                            </property>
+                                        </widget>
+                                    </item>
+                                    <item>
+                                        <widget class="QLabel" name="feedbackLabel">
+                                            <property name="text">
+                                                <string>Preencha os campos para executar a operação.</string>
+                                            </property>
+                                            <property name="textFormat">
+                                                <enum>Qt::PlainText</enum>
+                                            </property>
+                                            <property name="wordWrap">
+                                                <bool>true</bool>
+                                            </property>
+                                        </widget>
+                                    </item>
+                                    <item>
+                                        <spacer name="formSpacer">
+                                            <property name="orientation">
+                                                <enum>Qt::Vertical</enum>
+                                            </property>
+                                            <property name="sizeHint">
+                                                <size>
+                                                    <width>20</width>
+                                                    <height>0</height>
+                                                </size>
+                                            </property>
+                                        </spacer>
+                                    </item>
+                                </layout>
+                                </widget>
+                            </widget>
+                        </item>
+                        <item>
+                            <widget class="QFrame" name="tableCard">
+                                <property name="frameShape">
+                                    <enum>QFrame::NoFrame</enum>
+                                </property>
+                                <layout class="QVBoxLayout" name="tableCardLayout">
+                                    <property name="spacing">
+                                        <number>10</number>
+                                    </property>
+                                    <property name="leftMargin">
+                                        <number>18</number>
+                                    </property>
+                                    <property name="topMargin">
+                                        <number>18</number>
+                                    </property>
+                                    <property name="rightMargin">
+                                        <number>18</number>
+                                    </property>
+                                    <property name="bottomMargin">
+                                        <number>18</number>
+                                    </property>
+                                    <item>
+                                        <widget class="QLabel" name="tableTitle">
+                                            <property name="text">
+                                                <string>Posição do estoque</string>
+                                            </property>
+                                            <property name="textFormat">
+                                                <enum>Qt::PlainText</enum>
+                                            </property>
+                                        </widget>
+                                    </item>
+                                    <item>
+                                        <widget class="QLabel" name="resultCount">
+                                            <property name="text">
+                                                <string>0 produtos exibidos</string>
+                                            </property>
+                                            <property name="textFormat">
+                                                <enum>Qt::PlainText</enum>
+                                            </property>
+                                        </widget>
+                                    </item>
+                                    <item>
+                                        <widget class="QLabel" name="kpiScopeLabel">
+                                            <property name="text">
+                                                <string>Indicadores dos resultados exibidos</string>
+                                            </property>
+                                            <property name="textFormat">
+                                                <enum>Qt::PlainText</enum>
+                                            </property>
+                                            <property name="toolTip">
+                                                <string>Os indicadores consideram apenas os produtos presentes nesta consulta, não todo o catálogo.</string>
+                                            </property>
+                                        </widget>
+                                    </item>
+                                    <item>
+                                        <layout class="QHBoxLayout" name="kpiLayout">
+                                            <property name="spacing"><number>8</number></property>
+                                        <item>
+                                            <widget class="QFrame" name="kpiDisplayedCard">
+                                                <property name="frameShape">
+                                                    <enum>QFrame::NoFrame</enum>
+                                                </property>
+                                                <layout class="QVBoxLayout" name="kpiDisplayedLayout">
+                                                    <property name="spacing"><number>3</number></property>
+                                                    <property name="leftMargin"><number>10</number></property>
+                                                    <property name="topMargin"><number>9</number></property>
+                                                    <property name="rightMargin"><number>10</number></property>
+                                                    <property name="bottomMargin"><number>9</number></property>
+                                                    <item>
+                                                        <widget class="QLabel" name="kpiDisplayedValue">
+                                                            <property name="text"><string>0</string></property>
+                                                            <property name="textFormat"><enum>Qt::PlainText</enum></property>
+                                                        </widget>
+                                                    </item>
+                                                    <item>
+                                                        <widget class="QLabel" name="kpiDisplayedTitle">
+                                                            <property name="text"><string>Exibidos</string></property>
+                                                            <property name="textFormat"><enum>Qt::PlainText</enum></property>
+                                                        </widget>
+                                                    </item>
+                                                </layout>
+                                            </widget>
+                                        </item>
+                                        <item>
+                                            <widget class="QFrame" name="kpiWithStockCard">
+                                                <property name="frameShape">
+                                                    <enum>QFrame::NoFrame</enum>
+                                                </property>
+                                                <layout class="QVBoxLayout" name="kpiWithStockLayout">
+                                                    <property name="spacing"><number>3</number></property>
+                                                    <property name="leftMargin"><number>10</number></property>
+                                                    <property name="topMargin"><number>9</number></property>
+                                                    <property name="rightMargin"><number>10</number></property>
+                                                    <property name="bottomMargin"><number>9</number></property>
+                                                    <item>
+                                                        <widget class="QLabel" name="kpiWithStockValue">
+                                                            <property name="text"><string>0</string></property>
+                                                            <property name="textFormat"><enum>Qt::PlainText</enum></property>
+                                                        </widget>
+                                                    </item>
+                                                    <item>
+                                                        <widget class="QLabel" name="kpiWithStockTitle">
+                                                            <property name="text"><string>Com saldo</string></property>
+                                                            <property name="textFormat"><enum>Qt::PlainText</enum></property>
+                                                        </widget>
+                                                    </item>
+                                                </layout>
+                                            </widget>
+                                        </item>
+                                        <item>
+                                            <widget class="QFrame" name="kpiZeroBalanceCard">
+                                                <property name="frameShape">
+                                                    <enum>QFrame::NoFrame</enum>
+                                                </property>
+                                                <layout class="QVBoxLayout" name="kpiZeroBalanceLayout">
+                                                    <property name="spacing"><number>3</number></property>
+                                                    <property name="leftMargin"><number>10</number></property>
+                                                    <property name="topMargin"><number>9</number></property>
+                                                    <property name="rightMargin"><number>10</number></property>
+                                                    <property name="bottomMargin"><number>9</number></property>
+                                                    <item>
+                                                        <widget class="QLabel" name="kpiZeroBalanceValue">
+                                                            <property name="text"><string>0</string></property>
+                                                            <property name="textFormat"><enum>Qt::PlainText</enum></property>
+                                                        </widget>
+                                                    </item>
+                                                    <item>
+                                                        <widget class="QLabel" name="kpiZeroBalanceTitle">
+                                                            <property name="text"><string>Saldo zero</string></property>
+                                                            <property name="textFormat"><enum>Qt::PlainText</enum></property>
+                                                        </widget>
+                                                    </item>
+                                                </layout>
+                                            </widget>
+                                        </item>
+                                        </layout>
+                                    </item>
+                                    <item>
+                                        <layout class="QHBoxLayout" name="kpiAvailabilityLayout">
+                                            <property name="spacing"><number>8</number></property>
+                                            <item>
+                                                <widget class="QLabel" name="kpiAvailabilityTitle">
+                                                    <property name="text"><string>Disponibilidade na consulta</string></property>
+                                                    <property name="textFormat"><enum>Qt::PlainText</enum></property>
+                                                </widget>
+                                            </item>
+                                            <item>
+                                                <widget class="QProgressBar" name="kpiAvailabilityBar">
+                                                    <property name="minimum"><number>0</number></property>
+                                                    <property name="maximum"><number>100</number></property>
+                                                    <property name="value"><number>0</number></property>
+                                                    <property name="textVisible"><bool>false</bool></property>
+                                                    <property name="accessibleName"><string>Disponibilidade dos produtos consultados</string></property>
+                                                </widget>
+                                            </item>
+                                            <item>
+                                                <widget class="QLabel" name="kpiAvailabilityValue">
+                                                    <property name="text"><string>—</string></property>
+                                                    <property name="textFormat"><enum>Qt::PlainText</enum></property>
+                                                </widget>
+                                            </item>
+                                        </layout>
+                                    </item>
+                                    <item>
+                                        <widget class="QTableWidget" name="stockTable">
+                                            <property name="accessibleName">
+                                                <string>Resultados do estoque</string>
+                                            </property>
+                                            <property name="accessibleDescription">
+                                                <string>Selecione uma linha e pressione Enter para copiar o código do produto.</string>
+                                            </property>
+                                            <property name="alternatingRowColors">
+                                                <bool>true</bool>
+                                            </property>
+                                            <property name="editTriggers">
+                                                <set>QAbstractItemView::NoEditTriggers</set>
+                                            </property>
+                                            <property name="selectionBehavior">
+                                                <enum>QAbstractItemView::SelectRows</enum>
+                                            </property>
+                                            <property name="selectionMode">
+                                                <enum>QAbstractItemView::SingleSelection</enum>
+                                            </property>
+                                            <property name="showGrid">
+                                                <bool>false</bool>
+                                            </property>
+                                            <property name="sortingEnabled">
+                                                <bool>false</bool>
+                                            </property>
+                                            <column>
+                                                <property name="text">
+                                                    <string>Código</string>
+                                                </property>
+                                            </column>
+                                            <column>
+                                                <property name="text">
+                                                    <string>Produto</string>
+                                                </property>
+                                            </column>
+                                            <column>
+                                                <property name="text">
+                                                    <string>Saldo</string>
+                                                </property>
+                                            </column>
+                                            <column>
+                                                <property name="text">
+                                                    <string>Unidade</string>
+                                                </property>
+                                            </column>
+                                        </widget>
+                                    </item>
+                                    <item>
+                                        <layout class="QHBoxLayout" name="movementActions">
+                                            <item>
+                                                <widget class="QToolButton" name="movementToggle">
+                                                    <property name="text"><string>Movimentações desta sessão</string></property>
+                                                    <property name="checkable"><bool>true</bool></property>
+                                                    <property name="checked"><bool>false</bool></property>
+                                                    <property name="arrowType"><enum>Qt::RightArrow</enum></property>
+                                                    <property name="toolButtonStyle"><enum>Qt::ToolButtonTextBesideIcon</enum></property>
+                                                    <property name="toolTip"><string>Mostrar ou ocultar o resumo das movimentações confirmadas.</string></property>
+                                                </widget>
+                                            </item>
+                                            <item>
+                                                <spacer name="movementActionsSpacer">
+                                                    <property name="orientation"><enum>Qt::Horizontal</enum></property>
+                                                </spacer>
+                                            </item>
+                                            <item>
+                                                <widget class="QPushButton" name="openMovementHistoryButton">
+                                                    <property name="text"><string>Ver histórico</string></property>
+                                                </widget>
+                                            </item>
+                                            <item>
+                                                <widget class="QPushButton" name="openPhysicalCounts">
+                                                    <property name="text"><string>Contagem física</string></property>
+                                                    <property name="autoDefault"><bool>false</bool></property>
+                                                </widget>
+                                            </item>
+                                        </layout>
+                                    </item>
+                                    <item>
+                                        <widget class="QFrame" name="movementPanel">
+                                            <property name="frameShape"><enum>QFrame::NoFrame</enum></property>
+                                            <layout class="QGridLayout" name="movementLayout">
+                                                <property name="horizontalSpacing"><number>10</number></property>
+                                                <property name="verticalSpacing"><number>4</number></property>
+                                                <property name="leftMargin"><number>12</number></property>
+                                                <property name="topMargin"><number>10</number></property>
+                                                <property name="rightMargin"><number>12</number></property>
+                                                <property name="bottomMargin"><number>10</number></property>
+                                                <item row="0" column="0"><widget class="QLabel" name="movementReceiptsTitle"><property name="text"><string>Entradas</string></property></widget></item>
+                                                <item row="0" column="1"><widget class="QLabel" name="movementWithdrawalsTitle"><property name="text"><string>Saídas</string></property></widget></item>
+                                                <item row="0" column="2"><widget class="QLabel" name="movementAdjustmentsTitle"><property name="text"><string>Ajustes</string></property></widget></item>
+                                                <item row="0" column="3"><widget class="QLabel" name="movementTotalTitle"><property name="text"><string>Total</string></property></widget></item>
+                                                <item row="1" column="0"><widget class="QLabel" name="movementReceiptsValue"><property name="text"><string>0</string></property></widget></item>
+                                                <item row="1" column="1"><widget class="QLabel" name="movementWithdrawalsValue"><property name="text"><string>0</string></property></widget></item>
+                                                <item row="1" column="2"><widget class="QLabel" name="movementAdjustmentsValue"><property name="text"><string>0</string></property></widget></item>
+                                                <item row="1" column="3"><widget class="QLabel" name="movementTotalValue"><property name="text"><string>0</string></property></widget></item>
+                                            </layout>
+                                        </widget>
+                                    </item>
+                                    <item>
+                                        <widget class="QLabel" name="tableHint">
+                                            <property name="text">
+                                                <string>Dê dois cliques ou pressione Enter em uma linha para copiar o código do produto.</string>
+                                            </property>
+                                            <property name="textFormat">
+                                                <enum>Qt::PlainText</enum>
+                                            </property>
+                                            <property name="wordWrap">
+                                                <bool>true</bool>
+                                            </property>
+                                        </widget>
+                                    </item>
+                                </layout>
+                            </widget>
+                        </item>
+                    </layout>
+                </item>
+                <item>
+                    <widget class="QLabel" name="footerLabel">
+                        <property name="text">
+                            <string>RF01  ·  Demonstração local  ·  Dados em memória  ·  Perfis sem autenticação real</string>
+                        </property>
+                        <property name="textFormat">
+                            <enum>Qt::PlainText</enum>
+                        </property>
+                        <property name="wordWrap">
+                            <bool>true</bool>
+                        </property>
+                    </widget>
+                </item>
+            </layout>
+        </widget>
+    </widget>
+    <tabstops>
+        <tabstop>actionBox</tabstop>
+        <tabstop>codeEdit</tabstop>
+        <tabstop>nameEdit</tabstop>
+        <tabstop>quantityEdit</tabstop>
+        <tabstop>referenceEdit</tabstop>
+        <tabstop>purposeBox</tabstop>
+        <tabstop>unitBox</tabstop>
+        <tabstop>executeButton</tabstop>
+        <tabstop>stockTable</tabstop>
+        <tabstop>movementToggle</tabstop>
+        <tabstop>openMovementHistoryButton</tabstop>
+        <tabstop>openPhysicalCounts</tabstop>
+        <tabstop>resetButton</tabstop>
+    </tabstops>
+    <resources />
+    <connections />
+</ui>

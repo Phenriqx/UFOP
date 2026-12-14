@@ -36,9 +36,9 @@ ROTEIRO
 	#define NO_RECURSION
 	#ifdef NO_RECURSION
 	long unsigned int fat(int n ) {
- 
+
 		long unsigned int result = 1;
-  
+
 		for (int i = 1; i <= n; i++) {
 			result = result * i;
 		}
@@ -48,41 +48,41 @@ ROTEIRO
 	#else
 
 	long unsigned int fat(int n ) {
- 
+
 		long unsigned int result = 1;
- 
+
 		return result;
 	}
 	#endif
-	
+
 - a partir do diretorio BIN execute:
   * g++ -shared ..\src\lib\biblioteca.cpp -o bib.dll
   * execute a aplicativo e o teste para mostra que não foi necessario recompilar nenhum deles para executa-los, mostre que ambos funcionaram
-  * depois, comente #define NO_RECURSION, recompile a biblioteca e mostre que a aplicação e o teste executam mas falham  
+  * depois, comente #define NO_RECURSION, recompile a biblioteca e mostre que a aplicação e o teste executam mas falham
   * finalmente, implemente uma versão recursiva de FAT até que ela passe no teste! PRONTO!!!!
   * sugestão de codigo:
     long unsigned int fat(int n ) {
- 
+
 		long unsigned int result = 1;
 
 		if( n > 0) result = n * fat( n - 1);
-  
+
 		return result;
 	}
-	
+
 1.4)Uma API precisa ser estável! Instabilidades colocam o projeto em risco!!!
- 
+
   - Altere a API da biblioteca e mostre que isso provocará mudanças em avalanche!!!
 	* sugestão de codigo:
 		long unsigned int fat( long int n ) {    ///// veja o long nos parametros
- 
+
 			long unsigned int result = 1;
 
 			if( n > 0) result = n * fat( n - 1);
-  
+
 			return result;
 		}
-	
+
   - discuta então, a importância de um bom projeto de API (ELA PRECISA SER O MAIS ESTÀVEL POSSÌVEL!!!!)
    * g++ -shared ..\src\lib\biblioteca.cpp -o bib.dll
    * g++ ..\test\main.cpp -L. -lbib -o test.exe

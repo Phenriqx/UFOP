@@ -1,0 +1,57 @@
+stages:
+  - test
+
+workflow:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "push"'
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - when: never
+
+default:
+  image: ubuntu:24.04
+  before_script:
+    - apt-get update
+    - apt-get install -y --no-install-recommends build-essential
+
+tests:
+  stage: test
+  script:
+    - make run_unit
+    - make run_func
+    - make run_acceptance
+    - make run_dll
+    - make run_dll_tests
+    - make run_gui_logic_test
+    - make run_persistent_stock_test
+
+# The Qt widget tests need Qt 6; keep this dependency out of the C++ and SQLite jobs.
+qt_widget_tests:
+  stage: test
+  before_script:
+    - apt-get update
+    - apt-get install -y --no-install-recommends build-essential qt6-base-dev qt6-base-dev-tools qt6-qpa-plugins
+  script:
+    - make build_gui
+    - make run_gui_qt_test
+    - make run_persistent_gui_test
+
+# Relatórios individuais e nomes distintos para as seis suítes da persistência.
+persistence_tests:
+  stage: test
+  variables:
+    GI_TEST_REPORT_DIR: bin/test-results
+  before_script:
+    - apt-get update
+    - apt-get install -y --no-install-recommends build-essential python3
+  script:
+    # Continua suítes independentes após uma falha, preservando o status não zero.
+    - make -k test_persistence
+    - make build_persistence_report_fixture
+    - python3 persistence/test/reporting/verify_reports.py
+  artifacts:
+    when: always
+    expire_in: 14 days
+    paths:
+      - bin/test-results/*.xml
+    reports:
+      junit: bin/test-results/*.xml
